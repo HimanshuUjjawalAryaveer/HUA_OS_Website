@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import { PageHero } from "@/components/page-hero";
+import { SectionHeading } from "@/components/section-heading";
+import { FeatureCard } from "@/components/feature-card";
+import { featureGroups, statusCopy } from "@/data/features";
+import { StatusBadge } from "@/components/status-badge";
+
+export const metadata: Metadata = { alternates: { canonical: "/features" }, title: "Features", description: "HUA OS kernel capabilities and clearly distinguished development statuses." };
+
+export default function FeaturesPage() {
+  return <div className="page-shell shell"><PageHero eyebrow="CAPABILITIES / 02" title="A kernel is more than a list of features." description="Explore the core subsystems that form HUA OS, from boot and memory to preemptive scheduling, SMP, hardware access, and the future user experience." aside={<div className="hero-side-note"><span className="eyebrow">STATUS MODEL</span><strong>Five distinct states.</strong><p>Implementation, reported test results, active work, future plans, and not-started work are never conflated.</p></div>} /><div className="status-legend"><div><StatusBadge status="Implemented" /><span>{statusCopy.Implemented}</span></div><div><StatusBadge status="Reported passing" /><span>{statusCopy["Reported passing"]}</span></div><div><StatusBadge status="In progress" /><span>{statusCopy["In progress"]}</span></div><div><StatusBadge status="Planned" /><span>{statusCopy.Planned}</span></div><div><StatusBadge status="Not started" /><span>{statusCopy["Not started"]}</span></div></div>{featureGroups.map((group, index) => <section className="feature-group" key={group.title}><div className="feature-group-heading"><div><span className="eyebrow">{group.eyebrow}</span><h2>{group.title}</h2><p>{group.description}</p></div><span className="feature-group-index">0{index + 1}</span></div><div className="feature-grid">{group.features.map((feature) => <FeatureCard feature={feature} key={feature.title} />)}</div></section>)}<section className="page-end-note"><SectionHeading eyebrow="READ THE ARCHITECTURE" title="Understand the relationships." description="Features are not isolated checkboxes. Their correctness depends on shared resource ownership, synchronization, and subsystem contracts." /><a href="/architecture" className="text-link">Explore kernel architecture →</a><p>Statuses are sourced from the supplied HUA OS brief and should be reconciled with the current source tree and test records before public launch.</p></section></div>;
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#0d1520"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#29547e" stop-opacity=".65"/><stop offset="1" stop-color="#0b111a" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#7290ae" stroke-opacity=".12"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <ellipse cx="880" cy="310" rx="420" ry="320" fill="url(#glow)"/>
+  <rect x="84" y="82" width="56" height="56" rx="15" fill="#142235" stroke="#54708d"/>
+  <path d="M101 119V101h5v7h12v-7h5v18h-5v-7h-12v7z" fill="#a8d2ff"/>
+  <text x="164" y="120" fill="#eef4fb" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="5">HUA OS</text>
+  <text x="84" y="292" fill="#f3f6fa" font-family="Arial,sans-serif" font-size="70" font-weight="700" letter-spacing="-3">Engineering a Modern</text>
+  <text x="84" y="376" fill="#9ec9ff" font-family="Arial,sans-serif" font-size="70" font-weight="700" letter-spacing="-3">Operating System.</text>
+  <text x="88" y="442" fill="#a5b4c6" font-family="Arial,sans-serif" font-size="24">An independent x86-64 operating-system engineering project.</text>
+  <g transform="translate(845 190)">
+    <ellipse cx="120" cy="115" rx="180" ry="75" fill="none" stroke="#8cbbe9" stroke-opacity=".34" transform="rotate(-26 120 115)"/>
+    <ellipse cx="120" cy="115" rx="225" ry="125" fill="none" stroke="#8cbbe9" stroke-opacity=".2" stroke-dasharray="5 8" transform="rotate(32 120 115)"/>
+    <rect x="56" y="51" width="128" height="128" rx="24" fill="#1b3858" stroke="#86bce9" stroke-opacity=".75"/>
+    <g fill="#a8d2ff"><rect x="97" y="81" width="7" height="36" rx="3"/><rect x="113" y="68" width="7" height="49" rx="3"/><rect x="129" y="76" width="7" height="41" rx="3"/></g>
+    <text x="120" y="143" fill="#f1f7ff" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">HUA</text>
+  </g>
+  <text x="88" y="562" fill="#73869b" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">BUILT FROM THE GROUND UP · ENGINEERED WITH PURPOSE</text>
+</svg>
