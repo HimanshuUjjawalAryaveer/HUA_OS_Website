@@ -52,3 +52,33 @@
   .contact-submit { width: 100%; }
   .contact-options { grid-template-columns: 1fr; }
 }
+
+
+/* Append these rules to the existing app/contact-form.css. */
+.contact-turnstile-wrap {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+.contact-repo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+
+.contact-repo-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--accent-strong);
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.contact-repo-links a:hover {
+  text-decoration: underline;
+}

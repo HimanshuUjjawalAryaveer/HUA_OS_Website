@@ -3,18 +3,27 @@ import Link from "next/link";
 import { ArrowUpRight, Mail, ShieldAlert } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
-import { getContactEmail } from "@/lib/server-config";
+import { getContactEmail, getGithubRepo } from "@/lib/server-config";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
   title: "Contact",
-  description: "Send questions, technical feedback, collaboration requests, and responsible reports to the HUA OS maintainers.",
+  description:
+    "Send questions, technical feedback, collaboration requests, and responsible reports to the HUA OS maintainers.",
 };
 
 export default function ContactPage() {
   const contactEmail = getContactEmail();
+  const githubRepo = getGithubRepo();
+  const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY?.trim() ?? "";
+  const turnstileRequired = process.env.TURNSTILE_REQUIRED?.trim().toLowerCase() === "true";
+  const turnstilePartiallyConfigured = Boolean(turnstileSiteKey) !== Boolean(turnstileSecret);
+  const turnstileReady = !turnstileRequired && !turnstilePartiallyConfigured
+    ? true
+    : Boolean(turnstileSiteKey && turnstileSecret);
   const contactFormEnabled = Boolean(
-    process.env.RESEND_API_KEY?.trim() && process.env.CONTACT_TO_EMAIL?.trim(),
+    process.env.RESEND_API_KEY?.trim() && process.env.CONTACT_TO_EMAIL?.trim() && turnstileReady,
   );
 
   return (
@@ -31,7 +40,7 @@ export default function ContactPage() {
           <h2 id="contact-form-heading">What's on your mind?</h2>
           <p>
             Share your question or feedback using the form. Your message will be delivered to the
-            HUA OS project inbox, and the reply will go to the email address you provide.
+            HUA OS project inbox. The reply will go to the email address you provide.
           </p>
           <div className="contact-assurance">
             <ShieldAlert size={17} aria-hidden="true" />
@@ -46,7 +55,7 @@ export default function ContactPage() {
             </a>
           ) : null}
         </div>
-        <ContactForm enabled={contactFormEnabled} />
+        <ContactForm enabled={contactFormEnabled} turnstileSiteKey={turnstileSiteKey} />
       </section>
 
       <section className="contact-options" aria-label="Other contact information">
@@ -88,6 +97,23 @@ export default function ContactPage() {
           <Link href="/docs/contributing" className="text-link">
             Contributor information <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
+          {githubRepo ? (
+            <div className="contact-repo-links">
+              <a href={`https://github.com/${githubRepo}`} target="_blank" rel="noreferrer">
+                Source repository <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a href={`https://github.com/${githubRepo}/issues`} target="_blank" rel="noreferrer">
+                Issue tracker <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+              <a href={`https://github.com/${githubRepo}/releases`} target="_blank" rel="noreferrer">
+                Releases <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            </div>
+          ) : (
+            <span className="contact-muted">
+              Configure HUA_OS_GITHUB_REPO to activate source, issue, and release links.
+            </span>
+          )}
         </article>
       </section>
     </div>
