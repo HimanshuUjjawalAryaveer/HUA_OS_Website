@@ -1,12 +1,95 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Mail, ShieldAlert } from "lucide-react";
+import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
 import { getContactEmail } from "@/lib/server-config";
 
-export const metadata: Metadata = { alternates: { canonical: "/contact" }, title: "Contact", description: "Contact and responsible reporting information for the HUA OS project." };
+export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
+  title: "Contact",
+  description: "Send questions, technical feedback, collaboration requests, and responsible reports to the HUA OS maintainers.",
+};
 
 export default function ContactPage() {
   const contactEmail = getContactEmail();
-  return <div className="page-shell shell"><PageHero eyebrow="CONTACT / 11" title="Connect with the project." description="Questions, technical discussion, contributions, and responsible issue reporting should use a channel maintained by the HUA OS project." /><section className="contact-options">{contactEmail ? <article><Mail size={21} /><span className="eyebrow">GENERAL ENQUIRIES</span><h2>Project contact</h2><p>Use the configured project contact address for general questions and collaboration.</p><a className="button button-primary" href={`mailto:${contactEmail}`}>Email the maintainers <ArrowUpRight size={15} /></a></article> : <article><Mail size={21} /><span className="eyebrow">GENERAL ENQUIRIES</span><h2>Contact is not configured yet.</h2><p>The maintainers have not supplied a public contact address for this website. No inactive form is shown as though messages could be delivered.</p><code>NEXT_PUBLIC_CONTACT_EMAIL</code></article>}<article><ShieldAlert size={21} /><span className="eyebrow">SECURITY REPORTING</span><h2>Responsible disclosure.</h2><p>Do not publish sensitive exploit details in a public issue. Configure a private security reporting address or platform advisory process before inviting vulnerability reports.</p><span className="contact-muted">Private security channel not configured.</span></article><article><ArrowUpRight size={21} /><span className="eyebrow">DEVELOPMENT</span><h2>Follow the engineering work.</h2><p>Repository issues, pull requests, contribution rules, and discussions can be linked once the official source repository is configured.</p><Link href="/docs/contributing" className="text-link">Contributor information →</Link></article></section></div>;
+  const contactFormEnabled = Boolean(
+    process.env.RESEND_API_KEY?.trim() && process.env.CONTACT_TO_EMAIL?.trim(),
+  );
+
+  return (
+    <div className="page-shell shell">
+      <PageHero
+        eyebrow="CONTACT / 11"
+        title="Start a conversation."
+        description="Questions about HUA OS, technical discussion, contribution ideas, and collaboration requests are welcome. Send a message directly to the project maintainers."
+      />
+
+      <section className="contact-form-layout" aria-labelledby="contact-form-heading">
+        <div className="contact-form-intro">
+          <span className="eyebrow">MESSAGE THE MAINTAINERS</span>
+          <h2 id="contact-form-heading">What's on your mind?</h2>
+          <p>
+            Share your question or feedback using the form. Your message will be delivered to the
+            HUA OS project inbox, and the reply will go to the email address you provide.
+          </p>
+          <div className="contact-assurance">
+            <ShieldAlert size={17} aria-hidden="true" />
+            <span>
+              Please do not include passwords, private keys, or sensitive vulnerability details in
+              this general contact form.
+            </span>
+          </div>
+          {contactEmail ? (
+            <a className="contact-direct-link" href={`mailto:${contactEmail}`}>
+              Prefer email? {contactEmail} <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
+        <ContactForm enabled={contactFormEnabled} />
+      </section>
+
+      <section className="contact-options" aria-label="Other contact information">
+        <article>
+          <Mail size={21} aria-hidden="true" />
+          <span className="eyebrow">GENERAL ENQUIRIES</span>
+          <h2>Project contact.</h2>
+          <p>
+            {contactEmail
+              ? "Use the configured project email address for general questions and collaboration."
+              : "Use the message form above for questions, feedback, and collaboration requests."}
+          </p>
+          {contactEmail ? (
+            <a className="button button-secondary button-small" href={`mailto:${contactEmail}`}>
+              Email the maintainers <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
+          ) : (
+            <span className="contact-muted">Messages are routed through the contact form.</span>
+          )}
+        </article>
+        <article>
+          <ShieldAlert size={21} aria-hidden="true" />
+          <span className="eyebrow">SECURITY REPORTING</span>
+          <h2>Responsible disclosure.</h2>
+          <p>
+            Do not publish sensitive exploit details in a public issue. A dedicated private
+            vulnerability-reporting channel has not yet been configured.
+          </p>
+          <span className="contact-muted">Private security channel not configured.</span>
+        </article>
+        <article>
+          <ArrowUpRight size={21} aria-hidden="true" />
+          <span className="eyebrow">DEVELOPMENT</span>
+          <h2>Follow the engineering work.</h2>
+          <p>
+            Explore the project documentation and development notes before submitting a technical
+            question.
+          </p>
+          <Link href="/docs/contributing" className="text-link">
+            Contributor information <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        </article>
+      </section>
+    </div>
+  );
 }
